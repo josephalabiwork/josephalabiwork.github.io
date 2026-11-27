@@ -1,262 +1,505 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Joseph Alabi — AI Automation Specialist, Data Analyst and Business Intelligence Consultant at JA Business & Analytics.">
-  <title>Joseph Alabi | AI Automation & Data Analytics</title>
-  <style>
-    :root {
-      --bg: #0b1020;
-      --panel: #121a2e;
-      --panel2: #17223a;
-      --text: #edf2ff;
-      --muted: #aab6cf;
-      --accent: #8b7cff;
-      --line: rgba(255,255,255,.1);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: radial-gradient(circle at top right, #20234a 0, var(--bg) 42%);
-      color: var(--text);
-      line-height: 1.65;
-    }
-    a { color: inherit; }
-    .container { width: min(1100px, 90%); margin: auto; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Joseph Alabi | AI Automation Specialist, Data Analyst and Business Intelligence Consultant.">
+<title>Joseph Alabi | AI Automation &amp; Data Analytics</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f3f5f9;
+    color: #1a1a1a;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+header {
+    text-align: center;
+    padding: 100px 20px 80px;
+    background: linear-gradient(135deg, #171c3a, #5a67d8, #805ad5);
+    color: white;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+header p {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+header .intro {
+    max-width: 750px;
+    margin: 20px auto 0;
+    color: #e5e7ff;
+}
+
+section {
+    max-width: 1100px;
+    margin: 75px auto;
+    padding: 0 20px;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #5a67d8;
+}
+
+.section-description {
+    text-align: center;
+    margin: -20px auto 35px;
+    color: #666;
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 30px;
+}
+
+.project {
+    background: white;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+    min-width: 0;
+}
+
+.project:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+.project h3 {
+    font-size: 1.35rem;
+    margin-bottom: 15px;
+    color: #252b45;
+}
+
+.project p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.project-image {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    margin: 15px 0 20px;
+    border: 1px solid #e5e7eb;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.tags span {
+    background: #eef0ff;
+    color: #515ac0;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.project-button {
+    display: inline-block;
+    padding: 11px 20px;
+    background: linear-gradient(135deg, #5a67d8, #805ad5);
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.project-button:hover {
+    background: #424bb0;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 25px;
+}
+
+.skill {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.skill h4 {
+    color: #5a67d8;
+    margin-bottom: 12px;
+}
+
+.skill p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.timeline {
+    margin: 40px 0;
+}
+
+.timeline-item {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-left: 5px solid #5a67d8;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.timeline-item h4 {
+    color: #5a67d8;
+    margin-bottom: 8px;
+}
+
+.timeline-item p {
+    color: #555;
+}
+
+footer {
+    text-align: center;
+    padding: 45px 20px;
+    background: #171c3a;
+    color: white;
+}
+
+footer a {
+    color: #bfc5ff;
+}
+
+@media (max-width: 600px) {
     header {
-      padding: 76px 0 64px;
-      background: linear-gradient(125deg, rgba(85,69,190,.42), rgba(24,174,157,.16));
-      border-bottom: 1px solid var(--line);
+        padding: 75px 18px 60px;
     }
-    .eyebrow {
-      color: #b9b1ff;
-      text-transform: uppercase;
-      letter-spacing: .16em;
-      font-size: .78rem;
-      font-weight: 700;
+
+    header h1 {
+        font-size: 2.2rem;
     }
-    h1 { font-size: clamp(2.5rem, 7vw, 4.7rem); line-height: 1.08; margin: 12px 0; }
-    .headline { font-size: clamp(1rem, 2.4vw, 1.3rem); color: #d9def0; max-width: 760px; }
-    .intro { color: var(--muted); max-width: 720px; margin: 18px 0 26px; }
-    .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-    .button {
-      display: inline-block; text-decoration: none; padding: 11px 18px;
-      border-radius: 9px; font-weight: 700; background: var(--accent); color: white;
+
+    header p {
+        font-size: 1rem;
     }
-    .button.secondary { background: transparent; border: 1px solid var(--line); }
-    nav { border-bottom: 1px solid var(--line); background: rgba(11,16,32,.9); }
-    nav .container { display: flex; flex-wrap: wrap; gap: 24px; padding: 14px 0; }
-    nav a { color: var(--muted); text-decoration: none; font-size: .93rem; }
-    nav a:hover { color: white; }
-    section { padding: 62px 0; }
-    h2 { font-size: 1.9rem; margin: 0 0 8px; }
-    .section-lead { color: var(--muted); margin: 0 0 28px; max-width: 760px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-    .card {
-      background: linear-gradient(145deg, var(--panel), var(--panel2));
-      border: 1px solid var(--line); border-radius: 15px; padding: 23px;
+
+    section h2 {
+        font-size: 1.7rem;
     }
-    .card h3 { margin: 0 0 8px; font-size: 1.15rem; }
-    .card p { color: var(--muted); margin: 8px 0 14px; }
-    .tag {
-      display: inline-block; font-size: .76rem; color: #c9c3ff;
-      background: rgba(139,124,255,.13); border: 1px solid rgba(139,124,255,.25);
-      border-radius: 20px; padding: 3px 9px; margin: 3px 4px 3px 0;
+
+    section {
+        margin: 55px auto;
     }
-    .card a { color: #a9e9df; font-weight: 700; text-decoration: none; }
-    .card a:hover { text-decoration: underline; }
-    .project-image {
-      width: 100%; display: block; border-radius: 10px; margin: 0 0 16px;
-      border: 1px solid var(--line); background: #0b1020;
+
+    .project,
+    .skill,
+    .timeline-item {
+        padding: 22px;
     }
-    .timeline { display: grid; gap: 16px; }
-    .role { border-left: 3px solid var(--accent); padding: 2px 0 4px 18px; }
-    .role h3 { margin: 0; }
-    .date { color: #a9e9df; font-size: .9rem; font-weight: 700; }
-    .role p { color: var(--muted); margin: 5px 0 0; }
-    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
-    .skill {
-      background: var(--panel2); border: 1px solid var(--line);
-      border-radius: 9px; padding: 9px 13px; color: #e0e7fb;
-    }
-    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); text-align: center; }
-    @media (max-width: 600px) {
-      header { padding: 54px 0 46px; }
-      section { padding: 48px 0; }
-      nav .container { gap: 15px; }
-    }
-  </style>
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <div class="container">
-      <div class="eyebrow">JA Business &amp; Analytics</div>
-      <h1>Joseph Alabi</h1>
-      <div class="headline">AI Automation Specialist | Data Analyst | Business Intelligence Consultant</div>
-      <p class="intro">
-        I help businesses improve the way they work through workflow automation,
-        data analysis and business intelligence. My work combines practical
-        automation with clear reporting to help teams reduce repetitive tasks
-        and make better-informed decisions.
-      </p>
-      <div class="buttons">
-        <a class="button" href="mailto:josephalabiwork@gmail.com">Contact Me</a>
-        <a class="button secondary" href="https://github.com/josephalabiwork" target="_blank" rel="noopener">View GitHub</a>
-      </div>
+
+<header>
+    <h1>Joseph Alabi</h1>
+
+    <p>AI Automation Specialist | Data Analyst | Business Intelligence Consultant</p>
+
+    <div class="intro">
+        I help businesses work smarter through intelligent automation,
+        workflow engineering, data analytics and business intelligence.
+        I build solutions that reduce repetitive tasks, improve efficiency
+        and turn business data into actionable insights.
     </div>
-  </header>
+</header>
 
-  <nav>
-    <div class="container">
-      <a href="#about">About</a>
-      <a href="#automation">Automation Projects</a>
-      <a href="#analytics">Analytics Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience &amp; Education</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
+<!-- AI AUTOMATION PROJECTS -->
+<section id="automation">
+    <h2>🤖 AI Automation Projects</h2>
 
-  <main>
-    <section id="about">
-      <div class="container">
-        <h2>About Me</h2>
-        <p class="section-lead">
-          I am the founder of JA Business &amp; Analytics. I focus on building
-          useful business solutions with n8n, AI-powered workflows, SQL,
-          Power BI and Excel. I am particularly interested in connecting
-          business processes so that information moves reliably and routine
-          work becomes easier to manage.
-        </p>
-      </div>
-    </section>
+    <p class="section-description">
+        Building intelligent workflows that automate everyday business processes.
+    </p>
 
-    <section id="automation">
-      <div class="container">
-        <h2>AI Automation Projects</h2>
-        <p class="section-lead">Practical workflow automation projects built with n8n and connected services.</p>
-        <div class="grid">
-          <article class="card">
-            <img class="project-image"
-                 src="https://raw.githubusercontent.com/josephalabiwork/Automated-Lagos-Weather-Briefing/main/screenshots/weather-email-notification.jpeg"
-                 alt="Example of the automated Lagos weather briefing email"
-                 onerror="this.style.display='none'">
-            <h3>Automated Lagos Weather Briefing</h3>
+    <div class="projects-container">
+
+        <div class="project">
+            <h3>🌦 Automated Lagos Morning Weather Briefing</h3>
+
             <p>
-              A scheduled n8n workflow that retrieves Lagos weather forecast
-              data, uses an AI model to prepare a concise morning briefing,
-              and sends the result by email.
+                Developed an automated daily weather briefing system using
+                n8n, Open-Meteo API and an AI Agent. The workflow retrieves
+                Lagos weather information, processes the data and generates
+                a professional HTML weather briefing delivered automatically
+                to Gmail every morning at 6:30 AM.
             </p>
-            <span class="tag">n8n</span><span class="tag">Open-Meteo API</span>
-            <span class="tag">AI Agent</span><span class="tag">Gmail</span>
-            <p><a href="https://github.com/josephalabiwork/Automated-Lagos-Weather-Briefing" target="_blank" rel="noopener">View project on GitHub →</a></p>
-          </article>
+
+            <div class="tags">
+                <span>n8n</span>
+                <span>AI Agent</span>
+                <span>OpenAI</span>
+                <span>REST API</span>
+                <span>Gmail</span>
+                <span>Open-Meteo</span>
+            </div>
+
+            <img
+                src="https://raw.githubusercontent.com/josephalabiwork/Automated-Lagos-Weather-Briefing/main/screenshots/weather-email-notification.jpeg"
+                alt="Automated Lagos weather briefing delivered to Gmail"
+                class="project-image"
+                loading="lazy"
+                onerror="this.style.display='none'"
+            >
+
+            <a
+                href="https://github.com/josephalabiwork/Automated-Lagos-Weather-Briefing"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-button">
+                View Project on GitHub →
+            </a>
         </div>
-      </div>
-    </section>
 
-    <section id="analytics">
-      <div class="container">
-        <h2>Data Analytics Projects</h2>
-        <p class="section-lead">Selected projects demonstrating business analysis, reporting and data storytelling.</p>
-        <div class="grid">
-          <article class="card">
-            <h3>NovaRetail Sales Performance Analysis</h3>
-            <p>Sales performance analysis using Python, with visualisations to explore business performance and trends.</p>
-            <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span>
-            <p><a href="https://github.com/josephalabiwork/Sales-Performance-Analysis-on-NovaRetail-Ltd" target="_blank" rel="noopener">View project on GitHub →</a></p>
-          </article>
-          <article class="card">
-            <h3>Real Estate Company Performance Analysis</h3>
-            <p>Business performance analysis using SQL and Power BI to organise data and communicate insights.</p>
-            <span class="tag">SQL</span><span class="tag">Power BI</span>
-            <p><a href="https://github.com/josephalabiwork/Real-Estate-Company-Performance-Analysis" target="_blank" rel="noopener">View project on GitHub →</a></p>
-          </article>
-          <article class="card">
-            <h3>Sales Analysis Report on Excel</h3>
-            <p>Excel-based sales reporting and analysis.</p>
-            <span class="tag">Excel</span><span class="tag">Reporting</span>
-            <p><a href="https://github.com/josephalabiwork/sales-analysis-report-on-excel-" target="_blank" rel="noopener">View project on GitHub →</a></p>
-          </article>
-          <article class="card">
-            <h3>Tech Studio Academy Students Performance Analysis</h3>
-            <p>Analysis of student performance data to identify patterns and present findings.</p>
-            <span class="tag">Data Analysis</span><span class="tag">Reporting</span>
-            <p><a href="https://github.com/josephalabiwork/Tech-Studio-Academy-Students-Performance-Analysis" target="_blank" rel="noopener">View project on GitHub →</a></p>
-          </article>
+    </div>
+</section>
+
+<!-- DATA ANALYTICS PROJECTS -->
+<section id="analytics">
+    <h2>📊 Data Analytics Projects</h2>
+
+    <p class="section-description">
+        Turning raw data into meaningful business insights and reports.
+    </p>
+
+    <div class="projects-container">
+
+        <div class="project">
+            <h3>🛍 NovaRetail Sales Performance Analysis</h3>
+
+            <p>
+                Data cleaning and visualization using Python and Matplotlib
+                to uncover sales insights and trends.
+            </p>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>Pandas</span>
+                <span>Matplotlib</span>
+            </div>
+
+            <a
+                href="https://github.com/josephalabiwork/Sales-Performance-Analysis-on-NovaRetail-Ltd"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-button">
+                View Project →
+            </a>
         </div>
-      </div>
-    </section>
 
-    <section id="skills">
-      <div class="container">
-        <h2>Skills &amp; Tools</h2>
-        <p class="section-lead">Tools I use across automation, analytics and business reporting.</p>
-        <div class="skills">
-          <span class="skill">n8n Workflow Automation</span>
-          <span class="skill">AI Agents &amp; OpenAI</span>
-          <span class="skill">API Integrations</span>
-          <span class="skill">Power BI</span>
-          <span class="skill">DAX &amp; Data Modelling</span>
-          <span class="skill">Microsoft Excel</span>
-          <span class="skill">Power Query</span>
-          <span class="skill">SQL</span>
-          <span class="skill">Python (Foundational)</span>
-          <span class="skill">Pandas</span>
-          <span class="skill">Matplotlib</span>
+        <div class="project">
+            <h3>🏠 Real Estate Company Performance Analysis</h3>
+
+            <p>
+                Analyzed property sales performance using SQL Workbench
+                and Power BI for interactive dashboards.
+            </p>
+
+            <div class="tags">
+                <span>SQL</span>
+                <span>Power BI</span>
+            </div>
+
+            <a
+                href="https://github.com/josephalabiwork/Real-Estate-Company-Performance-Analysis"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-button">
+                View Project →
+            </a>
         </div>
-      </div>
-    </section>
 
-    <section id="experience">
-      <div class="container">
-        <h2>Experience &amp; Education</h2>
-        <p class="section-lead">Professional experience, internships and academic background.</p>
-        <div class="timeline">
-          <div class="role">
-            <h3>CEO — JA Business &amp; Analytics</h3>
-            <div class="date">Founder / Present</div>
-            <p>Leading a business focused on AI automation, data analytics and business intelligence solutions.</p>
-          </div>
-          <div class="role">
-            <h3>HNG14 Intern</h3>
-            <div class="date">April 2026 – May 2026</div>
-            <p>Participated in the HNG14 internship programme.</p>
-          </div>
-          <div class="role">
-            <h3>Data Analyst Intern — Tech Studio Academy</h3>
-            <div class="date">October 2025 – November 2025</div>
-            <p>Completed data analytics training and practical project work.</p>
-          </div>
-          <div class="role">
-            <h3>CEO — TB Plug Logistics</h3>
-            <div class="date">2020 – 2023</div>
-            <p>Led business operations.</p>
-          </div>
-          <div class="role">
-            <h3>B.Sc. Business Administration — University of Benin</h3>
-            <div class="date">2019 – 2023</div>
-            <p>Undergraduate degree in Business Administration.</p>
-          </div>
+        <div class="project">
+            <h3>📊 Sales Analysis Report on Excel</h3>
+
+            <p>
+                Analyzed sales information and market trends using
+                Microsoft Excel to support business decisions.
+            </p>
+
+            <div class="tags">
+                <span>Excel</span>
+                <span>Data Analysis</span>
+            </div>
+
+            <a
+                href="https://github.com/josephalabiwork/sales-analysis-report-on-excel-"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-button">
+                View Project →
+            </a>
         </div>
-      </div>
-    </section>
 
-    <section id="contact">
-      <div class="container">
-        <h2>Let's Work Together</h2>
-        <p class="section-lead">For business enquiries, analytics projects or automation opportunities, get in touch.</p>
-        <p><strong>Email:</strong> <a href="mailto:josephalabiwork@gmail.com">josephalabiwork@gmail.com</a></p>
-        <p><strong>GitHub:</strong> <a href="https://github.com/josephalabiwork" target="_blank" rel="noopener">github.com/josephalabiwork</a></p>
-      </div>
-    </section>
-  </main>
+        <div class="project">
+            <h3>📚 Tech Studio Academy Students Performance Analysis</h3>
 
-  <footer>
-    <div class="container">© 2026 Joseph Alabi | JA Business &amp; Analytics</div>
-  </footer>
+            <p>
+                Analyzed student performance data and presented
+                insights using Microsoft Power BI.
+            </p>
+
+            <div class="tags">
+                <span>Power BI</span>
+                <span>Data Visualization</span>
+            </div>
+
+            <a
+                href="https://github.com/josephalabiwork/Tech-Studio-Academy-Students-Performance-Analysis"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-button">
+                View Project →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2>🛠 My Skills &amp; Technologies</h2>
+
+    <div class="skills-container">
+
+        <div class="skill">
+            <h4>🤖 AI Automation</h4>
+            <p>n8n, Workflow Automation, AI Agents, OpenAI Integrations and APIs.</p>
+        </div>
+
+        <div class="skill">
+            <h4>📊 Microsoft Power BI</h4>
+            <p>Dashboard Development, DAX, Data Modelling and Business Intelligence.</p>
+        </div>
+
+        <div class="skill">
+            <h4>📗 Microsoft Excel</h4>
+            <p>Advanced Reporting, PivotTables, Power Query and VBA.</p>
+        </div>
+
+        <div class="skill">
+            <h4>🗄 SQL</h4>
+            <p>Database Querying, Data Extraction and Business Analysis.</p>
+        </div>
+
+        <div class="skill">
+            <h4>🐍 Python</h4>
+            <p>Foundational Data Analysis, Pandas and Matplotlib.</p>
+        </div>
+
+        <div class="skill">
+            <h4>🔗 API Integrations</h4>
+            <p>REST APIs, HTTP Requests and Application Integrations.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- EXPERIENCE & EDUCATION -->
+<section id="experience">
+    <h2>Experience &amp; Education</h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <h4>CEO — JA Business &amp; Analytics</h4>
+            <p>
+                Founder of JA Business &amp; Analytics, focused on AI automation,
+                data analytics and business intelligence solutions.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h4>HNG14 Intern</h4>
+            <p>
+                April 2026 – May 2026:
+                Participated in the HNG14 internship programme.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h4>Data Analyst Intern — Tech Studio Academy</h4>
+            <p>
+                October 2025 – November 2025:
+                Completed data analytics training and practical project work.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h4>CEO — TB Plug Logistics</h4>
+            <p>
+                2020 – 2023:
+                Led company operations, managed logistics strategies
+                and worked to improve business operations.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h4>B.Sc. Business Administration — University of Benin</h4>
+            <p>
+                2019 – 2023:
+                Studied Business Administration, with academic work
+                involving business analysis and quantitative methods.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<footer id="contact">
+    <p>📧 Contact: <strong>josephalabiwork@gmail.com</strong></p>
+
+    <p style="margin-top:12px;">
+        GitHub:
+        <a href="https://github.com/josephalabiwork" target="_blank" rel="noopener noreferrer">
+            github.com/josephalabiwork
+        </a>
+    </p>
+
+    <p style="margin-top:15px;">
+        © 2026 Joseph Alabi | JA Business &amp; Analytics
+    </p>
+</footer>
+
 </body>
 </html>
