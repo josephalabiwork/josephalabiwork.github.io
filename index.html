@@ -1,247 +1,463 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Joseph Alabi | Data Analyst Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    /* Base */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { 
-      font-family: 'Inter', sans-serif; 
-      background-color: #f3f5f9; 
-      color: #1a1a1a; 
-      line-height: 1.6; 
-      scroll-behavior: smooth; 
-    }
-    a { color: #5a67d8; text-decoration: none; font-weight: 600; }
-    a:hover { text-decoration: underline; }
+<title>Joseph Alabi | AI Automation & Data Analytics</title>
 
-    /* Header */
-    header { 
-      text-align: center; 
-      padding: 100px 20px 60px; 
-      background: linear-gradient(135deg, #5a67d8 0%, #805ad5 100%);
-      color: white; 
-      box-shadow: 0 5px 30px rgba(90, 103, 216, 0.3);
-    }
-    header h1 { 
-      font-size: 3rem; 
-      margin-bottom: 10px; 
-      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
-    }
-    header p { 
-      font-size: 1.2rem; 
-      font-weight: 600;
-      background: linear-gradient(90deg, #fff, #e0e0ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 10px rgba(255,255,255,0.3);
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f3f5f9;
+    color: #1a1a1a;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+header {
+    text-align: center;
+    padding: 100px 20px 80px;
+    background: linear-gradient(135deg, #171c3a, #5a67d8, #805ad5);
+    color: white;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+header p {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+header .intro {
+    max-width: 750px;
+    margin: 20px auto 0;
+    color: #e5e7ff;
+}
+
+section {
+    max-width: 1100px;
+    margin: 75px auto;
+    padding: 0 20px;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #5a67d8;
+}
+
+.section-description {
+    text-align: center;
+    margin: -20px auto 35px;
+    color: #666;
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.project {
+    background: white;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+    transition: 0.3s;
+}
+
+.project:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+.project h3 {
+    font-size: 1.35rem;
+    margin-bottom: 15px;
+    color: #252b45;
+}
+
+.project p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.project-image {
+    width: 100%;
+    border-radius: 10px;
+    margin: 15px 0 20px;
+    border: 1px solid #e5e7eb;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.tags span {
+    background: #eef0ff;
+    color: #515ac0;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.project-button {
+    display: inline-block;
+    padding: 11px 20px;
+    background: linear-gradient(135deg, #5a67d8, #805ad5);
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.project-button:hover {
+    background: #424bb0;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.skill {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.skill h4 {
+    color: #5a67d8;
+    margin-bottom: 12px;
+}
+
+.skill p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.timeline {
+    margin: 40px 0;
+}
+
+.timeline-item {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-left: 5px solid #5a67d8;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.timeline-item h4 {
+    color: #5a67d8;
+    margin-bottom: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 45px 20px;
+    background: #171c3a;
+    color: white;
+}
+
+footer a {
+    color: #bfc5ff;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 2.2rem;
     }
 
-    /* Sections */
-    section { 
-      max-width: 1000px; 
-      margin: 60px auto; 
-      padding: 0 20px; 
-    }
-    section h2 { 
-      text-align: center; 
-      font-size: 2rem; 
-      margin-bottom: 40px; 
-      color: #5a67d8; 
+    header p {
+        font-size: 1rem;
     }
 
-    /* Projects */
-    .projects-container { 
-      display: grid; 
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-      gap: 30px; 
+    section h2 {
+        font-size: 1.7rem;
     }
-    .project { 
-      background: white; 
-      border-radius: 12px; 
-      padding: 25px; 
-      box-shadow: 0 8px 20px rgba(0,0,0,0.08); 
-      transition: transform 0.3s, box-shadow 0.3s; 
-    }
-    .project:hover { 
-      transform: translateY(-8px) scale(1.02); 
-      box-shadow: 0 15px 40px rgba(0,0,0,0.12); 
-    }
-    .project h3 { font-size: 1.5rem; margin-bottom: 15px; color: #333; }
-    .project p { font-size: 1rem; margin-bottom: 20px; color: #555; }
-
-    /* 3D View Project Buttons */
-    .project a { 
-      display: inline-block; 
-      padding: 12px 25px; 
-      background: linear-gradient(145deg, #5a67d8, #805ad5); 
-      color: white; 
-      border-radius: 10px; 
-      box-shadow: 0 6px 0 #4c51bf; 
-      transition: transform 0.2s ease, box-shadow 0.2s ease; 
-    }
-    .project a:hover { 
-      transform: translateY(-3px); 
-      box-shadow: 0 9px 15px rgba(90, 103, 216, 0.4); 
-      background: linear-gradient(145deg, #6b75e4, #8b6de0);
-    }
-    .project a:active {
-      transform: translateY(2px);
-      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
-    }
-
-    /* Skills */
-    .skills-container { 
-      display: grid; 
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
-      gap: 30px; 
-      margin-top: 20px; 
-    }
-    .skill { 
-      background: white; 
-      border-radius: 12px; 
-      padding: 20px; 
-      box-shadow: 0 5px 20px rgba(0,0,0,0.08); 
-      transition: transform 0.3s, box-shadow 0.3s; 
-    }
-    .skill:hover { 
-      transform: translateY(-8px); 
-      box-shadow: 0 10px 25px rgba(90, 103, 216, 0.15); 
-    }
-    .skill h4 { 
-      margin-bottom: 15px; 
-      color: #5a67d8; 
-      font-weight: 700;
-    }
-    .skill-bar { 
-      background: #e0e0f7; 
-      border-radius: 8px; 
-      overflow: hidden; 
-      height: 12px; 
-    }
-    .skill-bar span { 
-      display: block; 
-      height: 100%; 
-      background: linear-gradient(90deg, #5a67d8, #805ad5); 
-      width: 0; 
-      transition: width 1s ease-in-out; 
-    }
-
-    /* Timeline */
-    .timeline { position: relative; margin: 50px 0; }
-    .timeline::before { content: ''; position: absolute; left: 50%; transform: translateX(-50%); width: 4px; height: 100%; background: #5a67d8; }
-    .timeline-item { position: relative; width: 50%; padding: 20px 40px; box-sizing: border-box; }
-    .timeline-item:nth-child(odd) { left: 0; text-align: right; }
-    .timeline-item:nth-child(even) { left: 50%; }
-    .timeline-item::before { content: ''; position: absolute; top: 20px; width: 20px; height: 20px; background: #805ad5; border-radius: 50%; border: 4px solid white; z-index: 1; }
-    .timeline-item:nth-child(odd)::before { right: -12px; }
-    .timeline-item:nth-child(even)::before { left: -12px; }
-    .timeline-item h4 { margin-bottom: 10px; color: #5a67d8; }
-    .timeline-item p { color: #555; }
-
-    /* Footer */
-    footer { 
-      text-align: center; 
-      padding: 40px 20px; 
-      background-color: #edf2f7; 
-      font-size: 1rem; 
-      color: #555; 
-      box-shadow: inset 0 3px 10px rgba(0,0,0,0.05);
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
-  <!-- Header -->
-  <header>
+
+<header>
     <h1>Joseph Alabi</h1>
-    <p>💼 Data Analyst | SQL | Python | Power BI | Excel</p>
-  </header>
 
-<section class="projects">
-  <h2>My Projects</h2>
-  <div class="projects-container">
+    <p>AI Automation Specialist | Data Analyst | Business Intelligence Consultant</p>
 
-    <div class="project">
-      <h3>🛍 NovaRetail Sales Performance Analysis</h3>
-      <p>Data cleaning and visualization using <strong>Python</strong> and <strong>Matplotlib</strong> to uncover sales insights and trends.</p>
-      <a href="https://github.com/josephalabiwork/Sales-Performance-Analysis-on-NovaRetail-Ltd" target="_blank">🔗 View Project</a>
+    <div class="intro">
+        I help businesses work smarter through intelligent automation,
+        workflow engineering, data analytics and business intelligence.
+        I build solutions that reduce repetitive tasks, improve efficiency
+        and turn business data into actionable insights.
     </div>
+</header>
 
-    <div class="project">
-      <h3>🏠 Real Estate Company Performance Analysis</h3>
-      <p>Analyzed property sales performance using <strong>SQL Workbench</strong> and <strong>Power BI</strong> for interactive dashboards.</p>
-      <a href="https://github.com/josephalabiwork/real-estate-company-performance-analysis" target="_blank">🔗 View Project</a>
+
+<!-- AI AUTOMATION PROJECTS -->
+
+<section>
+    <h2>🤖 AI Automation Projects</h2>
+
+    <p class="section-description">
+        Building intelligent workflows that automate everyday business processes.
+    </p>
+
+    <div class="projects-container">
+
+        <div class="project">
+
+            <h3>🌦 Automated Lagos Morning Weather Briefing</h3>
+
+            <p>
+                Developed an automated daily weather briefing system using
+                n8n, Open-Meteo API and an AI Agent. The workflow retrieves
+                Lagos weather information, processes the data and generates
+                a professional HTML weather briefing delivered automatically
+                to Gmail every morning at 6:30 AM.
+            </p>
+
+            <div class="tags">
+                <span>n8n</span>
+                <span>AI Agent</span>
+                <span>OpenAI</span>
+                <span>REST API</span>
+                <span>Gmail</span>
+                <span>Open-Meteo</span>
+            </div>
+
+            <img
+                src="https://raw.githubusercontent.com/josephalabiwork/Automated-Lagos-Weather-Briefing/main/screenshots/weather-email-notification.jpeg"
+                alt="Automated Lagos weather briefing delivered to Gmail"
+                class="project-image"
+                loading="lazy"
+            >
+
+            <a
+                href="https://github.com/josephalabiwork/Automated-Lagos-Weather-Briefing"
+                target="_blank"
+                class="project-button">
+                View Project on GitHub →
+            </a>
+
+        </div>
+
     </div>
-
-    <div class="project">
-      <h3>📊 Sales-Analysis-Report-on-Excel</h3>
-      <p>Analyzed market trends to inform business strategy using <strong>Excel</strong>.</p>
-      <a href="https://github.com/josephalabiwork/sales-analysis-report-on-excel-" target="_blank">🔗 View Project</a>
-    </div>
-
-    <div class="project">
-      <h3>📚 Tech-Studio-Academy-Students-Performance-Analysis</h3>
-      <p>Analyzed tech studio academy students performance using <strong>Power BI</strong>.</p>
-      <a href="https://github.com/josephalabiwork/Tech-Studio-Academy-Students-Performance-Analysis" target="_blank">🔗 View Project</a>
-    </div>
-
-
-  </div>
 </section>
 
 
-  <!-- Skills -->
-  <section class="skills">
-    <h2>My Skills</h2>
+<!-- DATA ANALYTICS PROJECTS -->
+
+<section>
+    <h2>📊 Data Analytics Projects</h2>
+
+    <p class="section-description">
+        Turning raw data into meaningful business insights and reports.
+    </p>
+
+    <div class="projects-container">
+
+        <div class="project">
+            <h3>🛍 NovaRetail Sales Performance Analysis</h3>
+
+            <p>
+                Data cleaning and visualization using Python and Matplotlib
+                to uncover sales insights and trends.
+            </p>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>Pandas</span>
+                <span>Matplotlib</span>
+            </div>
+
+            <a href="https://github.com/josephalabiwork/Sales-Performance-Analysis-on-NovaRetail-Ltd"
+               target="_blank" class="project-button">
+                View Project →
+            </a>
+        </div>
+
+
+        <div class="project">
+            <h3>🏠 Real Estate Company Performance Analysis</h3>
+
+            <p>
+                Analyzed property sales performance using SQL Workbench
+                and Power BI for interactive dashboards.
+            </p>
+
+            <div class="tags">
+                <span>SQL</span>
+                <span>Power BI</span>
+            </div>
+
+            <a href="https://github.com/josephalabiwork/real-estate-company-performance-analysis"
+               target="_blank" class="project-button">
+                View Project →
+            </a>
+        </div>
+
+
+        <div class="project">
+            <h3>📊 Sales Analysis Report on Excel</h3>
+
+            <p>
+                Analyzed sales information and market trends using
+                Microsoft Excel to support business decisions.
+            </p>
+
+            <div class="tags">
+                <span>Excel</span>
+                <span>Data Analysis</span>
+            </div>
+
+            <a href="https://github.com/josephalabiwork/sales-analysis-report-on-excel-"
+               target="_blank" class="project-button">
+                View Project →
+            </a>
+        </div>
+
+
+        <div class="project">
+            <h3>📚 Tech Studio Academy Students Performance Analysis</h3>
+
+            <p>
+                Analyzed student performance data and presented
+                insights using Microsoft Power BI.
+            </p>
+
+            <div class="tags">
+                <span>Power BI</span>
+                <span>Data Visualization</span>
+            </div>
+
+            <a href="https://github.com/josephalabiwork/Tech-Studio-Academy-Students-Performance-Analysis"
+               target="_blank" class="project-button">
+                View Project →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SKILLS -->
+
+<section>
+    <h2>🛠 My Skills & Technologies</h2>
+
     <div class="skills-container">
-      <div class="skill"><h4>Python</h4><div class="skill-bar"><span style="width: 85%;"></span></div></div>
-      <div class="skill"><h4>SQL</h4><div class="skill-bar"><span style="width: 85%;"></span></div></div>
-      <div class="skill"><h4>Power BI</h4><div class="skill-bar"><span style="width: 85%;"></span></div></div>
-      <div class="skill"><h4>Excel</h4><div class="skill-bar"><span style="width: 85%;"></span></div></div>
-    </div>
-  </section>
 
-  <!-- Experience -->
-  <section class="experience">
+        <div class="skill">
+            <h4>🤖 AI Automation</h4>
+            <p>n8n, Workflow Automation, AI Agents, OpenAI Integrations, APIs.</p>
+        </div>
+
+        <div class="skill">
+            <h4>📊 Microsoft Power BI</h4>
+            <p>Dashboard Development, DAX, Data Modelling and Business Intelligence.</p>
+        </div>
+
+        <div class="skill">
+            <h4>📗 Microsoft Excel</h4>
+            <p>Advanced Reporting, PivotTables, Power Query and VBA.</p>
+        </div>
+
+        <div class="skill">
+            <h4>🗄 SQL</h4>
+            <p>Database Querying, Data Extraction and Business Analysis.</p>
+        </div>
+
+        <div class="skill">
+            <h4>🐍 Python</h4>
+            <p>Foundational Data Analysis, Pandas and Matplotlib.</p>
+        </div>
+
+        <div class="skill">
+            <h4>🔗 API Integrations</h4>
+            <p>REST APIs, HTTP Requests and Application Integrations.</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- EXPERIENCE -->
+
+<section>
     <h2>Experience & Education</h2>
+
     <div class="timeline">
-      <div class="timeline-item">
-        <h4>Data Analyst Intern - Tech Studio Academy</h4>
-        <p>October 2025 - November 2025: Cleaned datasets, built dashboards, and delivered actionable insights.</p>
-      </div>
-      <div class="timeline-item">
-        <h4>CEO - TB Plug Logistics</h4>
-        <p>2020 - 2023: Led company operations, managed logistics strategies, and optimized supply chain performance.</p>
-      </div>
-      <div class="timeline-item">
-        <h4>B.Sc. Business Administration - University of Benin</h4>
-        <p>2019 - 2023: Focused on data analysis, business analysis, probability, and statistical modeling.</p>
-      </div>
+
+        <div class="timeline-item">
+            <h4>Data Analyst Intern - Tech Studio Academy</h4>
+            <p>
+                October 2025 - November 2025:
+                Cleaned datasets, built dashboards and delivered actionable insights.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h4>CEO - TB Plug Logistics</h4>
+            <p>
+                2020 - 2023:
+                Led company operations, managed logistics strategies
+                and optimized supply chain performance.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h4>B.Sc. Business Administration - University of Benin</h4>
+            <p>
+                2019 - 2023:
+                Focused on data analysis, business analysis,
+                probability and statistical modelling.
+            </p>
+        </div>
+
     </div>
-  </section>
+</section>
 
-  <!-- Footer -->
-  <footer>
-    📧 Contact: <strong>josephalabiwork@gmail.com</strong>
-  </footer>
 
-  <!-- Skill bar animation -->
-  <script>
-    const bars = document.querySelectorAll('.skill-bar span');
-    window.addEventListener('scroll', () => {
-      bars.forEach(bar => {
-        const top = bar.getBoundingClientRect().top;
-        const height = window.innerHeight;
-        if (top < height) {
-          bar.style.width = bar.getAttribute('style').split(':')[1];
-        }
-      });
-    });
-  </script>
+<footer>
+    <p>📧 Contact: <strong>josephalabiwork@gmail.com</strong></p>
+
+    <p style="margin-top:12px;">
+        GitHub:
+        <a href="https://github.com/josephalabiwork" target="_blank">
+            github.com/josephalabiwork
+        </a>
+    </p>
+
+    <p style="margin-top:15px;">
+        © 2026 Joseph Alabi | JA Business & Analytics
+    </p>
+</footer>
+
 </body>
 </html>
